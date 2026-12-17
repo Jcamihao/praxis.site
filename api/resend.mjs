@@ -15,9 +15,9 @@ export class ErroEnvioFatal extends Error {}
 
 export function criarTransporteResend({ apiKey, de, url = URL_PADRAO, fetchFn = fetch }) {
   return {
-    async enviar({ para, assunto, texto, replyTo }) {
+    async enviar({ para, assunto, texto, html, replyTo }) {
       if (!apiKey) throw new ErroTransporteDesligado();
-      const resposta = await chamarResend(fetchFn, url, apiKey, montarCorpo({ de, para, assunto, texto, replyTo }));
+      const resposta = await chamarResend(fetchFn, url, apiKey, montarCorpo({ de, para, assunto, texto, html, replyTo }));
       if (resposta.ok) return;
       resposta.body?.cancel().catch(() => {});
       const detalhe = `resend ${resposta.status}`;
@@ -44,12 +44,13 @@ async function chamarResend(fetchFn, url, apiKey, corpo) {
   }
 }
 
-function montarCorpo({ de, para, assunto, texto, replyTo }) {
+function montarCorpo({ de, para, assunto, texto, html, replyTo }) {
   return {
     from: de,
     to: [para],
     subject: assunto,
     text: texto,
+    ...(html ? { html } : {}),
     ...(replyTo ? { reply_to: replyTo } : {}),
   };
 }

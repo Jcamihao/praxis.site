@@ -39,6 +39,15 @@ test('envia POST com Bearer, User-Agent e corpo Resend', async () => {
   });
 });
 
+test('html é enviado quando existe e omitido quando não', async () => {
+  const { fn, chamadas } = fetchFalso(202);
+  const t = criarTransporteResend({ apiKey: 'k', de: 'a@b.com', fetchFn: fn });
+  await t.enviar({ ...envio, html: '<p>oi</p>' });
+  await t.enviar(envio);
+  assert.equal(JSON.parse(chamadas[0].init.body).html, '<p>oi</p>');
+  assert.equal('html' in JSON.parse(chamadas[1].init.body), false);
+});
+
 test('sem replyTo não envia reply_to', async () => {
   const { fn, chamadas } = fetchFalso(202);
   const t = criarTransporteResend({ apiKey: 'k', de: 'a@b.com', fetchFn: fn });
