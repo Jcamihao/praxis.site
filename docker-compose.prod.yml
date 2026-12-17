@@ -1,0 +1,15 @@
+# Sobe o site estático só em 127.0.0.1:4270; o nginx do host faz TLS e encaminha praxishq.com.br para cá.
+services:
+  site:
+    build: .
+    image: praxis-site:${SITE_TAG:-local}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4270:80"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    mem_limit: 64m
+    cpus: 0.25
