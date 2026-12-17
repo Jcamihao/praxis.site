@@ -50,7 +50,7 @@ test('contato válido vai ao transporte e responde 202 com cabeçalhos', async (
     assert.equal(e.para, DESTINO);
     assert.equal(e.de, DE);
     assert.equal(e.replyTo, 'ana@empresa.com.br');
-    assert.equal(e.assunto, 'Contato pelo site: praxis.rh');
+    assert.equal(e.assunto, '[praxis.rh] Contato pelo site');
   } finally {
     await s.fechar();
   }
@@ -262,7 +262,7 @@ test('assunto do e-mail nunca traz texto do visitante', async () => {
   const s = await subir();
   try {
     await post(s.base, { ...CONTATO, nome: 'Fulano Zzz', mensagem: 'ZZZ mensagem do visitante' });
-    assert.equal(s.transporte.enviados[0].assunto, 'Contato pelo site: praxis.rh');
+    assert.equal(s.transporte.enviados[0].assunto, '[praxis.rh] Contato pelo site');
   } finally {
     await s.fechar();
   }
