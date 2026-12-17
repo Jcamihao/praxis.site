@@ -15,8 +15,9 @@ test('monta destino, remetente e reply-to', () => {
 
 test('assunto é fixo com rótulo do mapa, nunca texto do visitante', () => {
   const m = montarEmailContato({ ...dados, assunto: 'problema' }, agora, config);
-  assert.equal(m.assunto, 'Contato pelo site: Um problema para resolver');
-  assert.equal(montarEmailContato(dados, agora, config).assunto, 'Contato pelo site: praxis.psi');
+  assert.equal(m.assunto, '[Problema] Contato pelo site');
+  assert.equal(montarEmailContato(dados, agora, config).assunto, '[praxis.psi] Contato pelo site');
+  assert.equal(montarEmailContato({ ...dados, assunto: 'outro' }, agora, config).assunto, '[Outro] Contato pelo site');
 });
 
 test('texto puro traz nome, e-mail, assunto, mensagem e data de Brasília', () => {

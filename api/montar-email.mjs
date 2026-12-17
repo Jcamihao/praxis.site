@@ -9,6 +9,16 @@ const ROTULOS = {
   outro: 'Outro assunto',
 };
 
+// Etiqueta curta no começo do assunto, para filtrar por produto no Gmail. Só do mapa, nunca texto do visitante.
+const ETIQUETAS = {
+  problema: 'Problema',
+  'praxis.rh': 'praxis.rh',
+  'praxis.psi': 'praxis.psi',
+  'praxis.adv': 'praxis.adv',
+  'praxis.contab': 'praxis.contab',
+  outro: 'Outro',
+};
+
 const formatarData = (agora) =>
   new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(agora);
 
@@ -29,5 +39,5 @@ export function montarEmailContato(dados, agora, { para, de }) {
     mensagem: dados.mensagem,
     botao: { rotulo: 'Responder', href: linkResposta(dados.email) },
   });
-  return { para, de, assunto: `Contato pelo site: ${rotulo}`, texto, html, replyTo: dados.email };
+  return { para, de, assunto: `[${ETIQUETAS[dados.assunto]}] Contato pelo site`, texto, html, replyTo: dados.email };
 }
