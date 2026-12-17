@@ -454,3 +454,4 @@ img { max-width: 100%; display: block; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+.isca { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

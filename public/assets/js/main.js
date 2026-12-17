@@ -109,15 +109,11 @@
     botao.textContent = "Enviando…";
     var dados = {};
     new FormData(form).forEach(function (v, k) { dados[k] = v; });
-    var destino = (window.PRAXIS_FORMS || {}).contato || "";
-
-    var envio = destino.indexOf("SEU_ID") !== -1 || !destino
-      ? new Promise(function (res) { setTimeout(res, 600); })
-      : fetch(destino, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(dados)
-        }).then(function (r) { if (!r.ok) throw new Error("falha"); });
+    var envio = fetch("/api/contato", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(dados)
+    }).then(function (r) { if (!r.ok) throw new Error("falha"); });
 
     envio.then(function () {
       form.reset();
