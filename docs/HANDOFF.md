@@ -11,7 +11,7 @@ Site institucional da praxis (marca-mãe dos produtos praxis.rh, praxis.psi, pra
 ## 2. Repositório
 - Remoto: git@github.com:Jcamihao/praxis.site.git. Local: /home/caminhao/coding/praxis-site. Branch principal: master (não há develop neste repo pequeno).
 - Convenção usada: branch curta feat/ ou fix/ a partir da master, merge --no-ff, commits em português (Conventional Commits).
-- Branch de trabalho: nenhuma aberta (master). Branches já mergeadas ficam no local: feat/api-contato, feat/email-html, feat/assunto-etiqueta, fix/cache-assets, fix/favicon-brandbook.
+- Branch de trabalho: fix/link-praxis-rh (fix, base master, só local; link "Conhecer o praxis.rh" aponta para https://rh.praxishq.com.br/; falta merge, push e deploy). Branches já mergeadas ficam no local: feat/api-contato, feat/email-html, feat/assunto-etiqueta, fix/cache-assets, fix/favicon-brandbook.
 
 ## 3. Stack
 - Site: HTML, CSS e JS puros em public/, servido por nginx 1.27 (imagem praxis-site).
